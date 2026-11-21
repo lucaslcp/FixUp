@@ -10,13 +10,13 @@
 
   S.config = {
     appName: 'FixUp',
-    version: '3.3.4',
+    version: '3.3.5',
     embedded,
 
-    /** Parte da plataforma em cada serviço concluído (0.08 = 8%). Não há mensalidade.
+    /** Parte da plataforma em cada serviço concluído (0.12 = 12%). Não há mensalidade.
         Preço cego: esse valor nunca aparece na tela. O cliente vê só o total que paga e o
         profissional vê só o valor líquido que recebe (veja S.pricing, abaixo). */
-    commissionRate: 0.08,
+    commissionRate: 0.12,
 
     /** Deslocamento: grátis até `freeKm` pela rota mais curta (o profissional arca com ele).
         Acima disso, o profissional pode cobrar uma taxa opcional, limitada a `maxPerExcessKm`
@@ -65,6 +65,13 @@
 
     /** Notas de atualização mostradas em Perfil > Novidades (o histórico completo fica no CHANGELOG.md). */
     releases: [
+      {
+        v: '3.3.5', date: '21 nov 2026', title: 'Taxa da plataforma atualizada e app Android sincronizado',
+        notes: [
+          'A parte da plataforma nos serviços concluídos foi ajustada para 12% (sempre embutida no preço cego, sem aparecer na tela).',
+          'O aplicativo Android (APK) foi atualizado com todas as novidades até a versão 3.3.5.'
+        ]
+      },
       {
         v: '3.3.4', date: '17 nov 2026', title: 'Atualizações aparecem na hora',
         notes: ['O site passa a pedir os arquivos pelo número da versão: depois de cada atualização, o navegador baixa a versão nova em vez de mostrar a anterior guardada.']

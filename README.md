@@ -186,7 +186,7 @@ Tudo fica em `js/config.js`:
 
 | Ajuste | Onde | Padrão |
 | --- | --- | --- |
-| Parte da plataforma (não aparece na tela) | `commissionRate` | 8% |
+| Parte da plataforma (não aparece na tela) | `commissionRate` | 12% |
 | Deslocamento grátis até | `travel.freeKm` | 15 km pela rota mais curta |
 | Teto da taxa acima da franquia | `travel.maxPerExcessKm` | R$ 2,50 por km excedente |
 | Bloqueio por inadimplência | `security.maxUnpaidDisputes` | 2 ocorrências |

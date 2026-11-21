@@ -4,6 +4,16 @@ Todas as mudanças do FixUp, da mais recente para a mais antiga.
 As versões seguem o formato `MAIOR.MENOR.CORREÇÃO`: o primeiro número muda quando o app muda de forma
 grande, o segundo quando ganha recursos novos e o terceiro quando só há correções.
 
+## 3.3.5 — 21 de novembro de 2026
+
+### Mudou
+
+- **Parte da plataforma ajustada para 12%** (`commissionRate: 0.12` em `js/config.js`), mantendo o
+  modelo de preço cego (o cliente vê o total e o profissional vê o valor líquido, 88% do serviço +
+  deslocamento integral).
+- **APK Android atualizado para 3.3.5**, incorporando todas as atualizações recentes do site
+  (categorias, agendamentos, bloco Seguro e confiável e novos símbolos).
+
 ## 3.3.4 — 17 de novembro de 2026
 
 ### Corrigido

@@ -219,7 +219,7 @@ class MainActivity : AppCompatActivity() {
             setGeolocationEnabled(true)
             mediaPlaybackRequiresUserGesture = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            userAgentString = "$userAgentString FixUpAndroid/3.0.0"
+            userAgentString = "$userAgentString FixUpAndroid/3.3.5"
         }
 
         webView.addJavascriptInterface(AndroidBridge(), "FixUpAndroid")
