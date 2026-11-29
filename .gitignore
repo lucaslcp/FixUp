@@ -5,3 +5,6 @@ android/app/build/
 android/app/src/main/assets/
 android/local.properties
 
+
+# pasta gerada para publicar o site (ferramentas/publicar.js)
+dist/

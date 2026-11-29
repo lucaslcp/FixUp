@@ -11,7 +11,7 @@ na tela (o cliente vê o total que paga e o profissional, o líquido que recebe)
 Funciona no celular, no tablet e no computador: em telas a partir de 768 px a navegação vira uma
 barra lateral e as listas aparecem em colunas.
 
-- Site: https://lucaslcp.github.io/FixUp/ (sempre na versão mais recente)
+- Site: publicado pelo Cloudflare Pages a partir deste repositório (veja [Site público](#site-público))
 - Código: https://github.com/lucaslcp/FixUp
 - Notas de atualização: [CHANGELOG.md](CHANGELOG.md) (também em Perfil > Novidades, dentro do app)
 
@@ -229,12 +229,21 @@ Tudo isso é ligado por `FIXUP_EMBED = true` (veja `js/config.js`). O resto do c
 
 ## Site público
 
-A versão completa (mapa real, rota pelas ruas e GPS) está no GitHub Pages:
-https://lucaslcp.github.io/FixUp/
+O repositório é privado, e na conta gratuita o GitHub Pages só publica repositórios públicos, então o
+endereço antigo (lucaslcp.github.io/FixUp) está desligado. O site é publicado pelo **Cloudflare Pages**,
+ligado a este repositório privado, com estas configurações:
 
-O site é publicado a partir da branch `main`. Cada envio ao GitHub atualiza o site sozinho, em
-um ou dois minutos. Qualquer hospedagem de sites estáticos com HTTPS também serve (o GPS do
-navegador exige HTTPS); a página é a `index.html`.
+| Campo | Valor |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `node ferramentas/publicar.js` |
+| Build output directory | `dist` |
+
+`ferramentas/publicar.js` copia para `dist/` só o site (`index.html`, `css/`, `js/` e `img/`) e pede aos
+buscadores para não listar a página. **Não publique a raiz do repositório:** ela tem a chave que assina o
+APK (`android/app/fixup-release.jks`) e a senha. Qualquer hospedagem de sites estáticos com HTTPS serve
+(o GPS do navegador exige HTTPS), desde que receba só a pasta `dist/`.
 
 O endereço antigo no Netlify (flourishing-druid-dd582d.netlify.app) ficou na versão 1.0.0.
 
@@ -252,6 +261,7 @@ img/categorias/       ilustrações do pica-pau de cada categoria (WebP)
 ferramentas/logo      gera os SVGs e os ícones a partir do PNG do logo (npm run gerar)
 ferramentas/categorias gera as ilustrações das categorias a partir da arte (npm run gerar)
 ferramentas/versao.js  marca os arquivos do index.html com a versão, para o navegador baixar a nova
+ferramentas/publicar.js  monta a pasta dist/ só com o site, para o Cloudflare Pages
 css/leaflet-core.css  regras essenciais do mapa para a versão publicada
 js/config.js          versão, comissão, taxas, provedores de mapa e notas de atualização
 js/geo.js             GPS, distâncias, rotas e endereço
