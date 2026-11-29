@@ -11,7 +11,8 @@ na tela (o cliente vê o total que paga e o profissional, o líquido que recebe)
 Funciona no celular, no tablet e no computador: em telas a partir de 768 px a navegação vira uma
 barra lateral e as listas aparecem em colunas.
 
-- Site: https://fixup.pages.dev (Cloudflare Pages, atualizado a cada envio para a `main`; veja [Site público](#site-público))
+- Site: https://fixup.pages.dev (Cloudflare Pages) e https://lucaslcp.github.io/FixUp/ (GitHub Pages), os dois
+  atualizados a cada envio para a `main`; veja [Site público](#site-público)
 - Código: https://github.com/lucaslcp/FixUp
 - Notas de atualização: [CHANGELOG.md](CHANGELOG.md) (também em Perfil > Novidades, dentro do app)
 
@@ -229,10 +230,13 @@ Tudo isso é ligado por `FIXUP_EMBED = true` (veja `js/config.js`). O resto do c
 
 ## Site público
 
-O repositório é privado, e na conta gratuita o GitHub Pages só publica repositórios públicos, então o
-endereço antigo (lucaslcp.github.io/FixUp) está desligado. O site é publicado pelo **Cloudflare Pages**,
-ligado a este repositório privado, em **https://fixup.pages.dev**. Cada envio para a `main` publica
-sozinho em cerca de um minuto. Configurações do projeto `fixup` no Cloudflare:
+O site é publicado em dois lugares, os dois com a mesma pasta `dist/` e atualizados sozinhos a cada envio
+para a `main` (cerca de um minuto):
+
+- **GitHub Pages:** https://lucaslcp.github.io/FixUp/, pela automação `.github/workflows/site.yml`
+  (Settings > Pages > Source: GitHub Actions). Na conta gratuita, só funciona com o repositório público.
+- **Cloudflare Pages:** https://fixup.pages.dev, projeto `fixup`, ligado ao repositório (funciona também
+  com ele privado). Configurações:
 
 | Campo | Valor |
 | --- | --- |
@@ -241,8 +245,8 @@ sozinho em cerca de um minuto. Configurações do projeto `fixup` no Cloudflare:
 | Build command | `node ferramentas/publicar.js` |
 | Build output directory | `dist` |
 
-`ferramentas/publicar.js` copia para `dist/` só o site (`index.html`, `css/`, `js/` e `img/`) e pede aos
-buscadores para não listar a página. **Não publique a raiz do repositório:** ela tem a chave que assina o
+`ferramentas/publicar.js` copia para `dist/` só o site (`index.html`, `css/`, `js/` e `img/`) e, no Cloudflare,
+pede aos buscadores para não listar a página. **Não publique a raiz do repositório:** ela tem a chave que assina o
 APK (`android/app/fixup-release.jks`) e a senha. Qualquer hospedagem de sites estáticos com HTTPS serve
 (o GPS do navegador exige HTTPS), desde que receba só a pasta `dist/`.
 
@@ -262,7 +266,8 @@ img/categorias/       ilustrações do pica-pau de cada categoria (WebP)
 ferramentas/logo      gera os SVGs e os ícones a partir do PNG do logo (npm run gerar)
 ferramentas/categorias gera as ilustrações das categorias a partir da arte (npm run gerar)
 ferramentas/versao.js  marca os arquivos do index.html com a versão, para o navegador baixar a nova
-ferramentas/publicar.js  monta a pasta dist/ só com o site, para o Cloudflare Pages
+ferramentas/publicar.js  monta a pasta dist/ só com o site, para o Cloudflare Pages e o GitHub Pages
+.github/workflows/site.yml  publica a pasta dist/ no GitHub Pages a cada envio para a main
 css/leaflet-core.css  regras essenciais do mapa para a versão publicada
 js/config.js          versão, comissão, taxas, provedores de mapa e notas de atualização
 js/geo.js             GPS, distâncias, rotas e endereço

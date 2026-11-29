@@ -1,0 +1,36 @@
+# Publica o site no GitHub Pages (https://lucaslcp.github.io/FixUp/) a cada envio para a main.
+# Só entra no site a pasta dist/, montada por ferramentas/publicar.js (index.html, css, js e img),
+# a mesma que o Cloudflare Pages publica em https://fixup.pages.dev.
+# A raiz do repositório não é publicada como site: ela tem a chave que assina o APK e a senha.
+name: Site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Monta a pasta do site
+        run: node ferramentas/publicar.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
