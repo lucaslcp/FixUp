@@ -11,7 +11,7 @@ na tela (o cliente vê o total que paga e o profissional, o líquido que recebe)
 Funciona no celular, no tablet e no computador: em telas a partir de 768 px a navegação vira uma
 barra lateral e as listas aparecem em colunas.
 
-- Site: publicado pelo Cloudflare Pages a partir deste repositório (veja [Site público](#site-público))
+- Site: https://fixup.pages.dev (Cloudflare Pages, atualizado a cada envio para a `main`; veja [Site público](#site-público))
 - Código: https://github.com/lucaslcp/FixUp
 - Notas de atualização: [CHANGELOG.md](CHANGELOG.md) (também em Perfil > Novidades, dentro do app)
 
@@ -231,7 +231,8 @@ Tudo isso é ligado por `FIXUP_EMBED = true` (veja `js/config.js`). O resto do c
 
 O repositório é privado, e na conta gratuita o GitHub Pages só publica repositórios públicos, então o
 endereço antigo (lucaslcp.github.io/FixUp) está desligado. O site é publicado pelo **Cloudflare Pages**,
-ligado a este repositório privado, com estas configurações:
+ligado a este repositório privado, em **https://fixup.pages.dev**. Cada envio para a `main` publica
+sozinho em cerca de um minuto. Configurações do projeto `fixup` no Cloudflare:
 
 | Campo | Valor |
 | --- | --- |
