@@ -4,6 +4,16 @@ Todas as mudanças do FixUp, da mais recente para a mais antiga.
 As versões seguem o formato `MAIOR.MENOR.CORREÇÃO`: o primeiro número muda quando o app muda de forma
 grande, o segundo quando ganha recursos novos e o terceiro quando só há correções.
 
+## 3.3.6 — 30 de novembro de 2026
+
+### Mudou
+
+- **Novo visual minimalista das categorias**: as 15 ilustrações do pica-pau em `img/categorias/`
+  (incluindo Piscina) foram substituídas pelo desenho em traço contínuo branco (mantido branco no
+  tema escuro e adaptado para azul-marinho no tema claro, com destaque azul ao passar o cursor).
+- **Cache-busting nas imagens de categoria** (`?v=3.3.6` em `js/data.js`) e **APK Android
+  atualizado para 3.3.6**.
+
 ## 3.3.5 — 21 de novembro de 2026
 
 ### Mudou

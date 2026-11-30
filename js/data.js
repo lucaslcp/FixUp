@@ -108,7 +108,8 @@
   ];
 
   /* Ilustração do pica-pau de cada categoria (img/categorias). */
-  categories.forEach((c) => { c.art = `img/categorias/${c.id}.webp`; });
+  const artV = S.config && S.config.version ? `?v=${S.config.version}` : '';
+  categories.forEach((c) => { c.art = `img/categorias/${c.id}.webp${artV}`; });
 
   /* rating = média desejada das avaliações · n = trabalhos de exemplo gerados no banco · factor = ajuste de preço
      bearing/km = posição relativa ao cliente · wait = minutos até ficar livre · pitch = frase de apresentação (usada no chat)

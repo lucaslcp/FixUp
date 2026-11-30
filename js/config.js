@@ -10,7 +10,7 @@
 
   S.config = {
     appName: 'FixUp',
-    version: '3.3.5',
+    version: '3.3.6',
     embedded,
 
     /** Parte da plataforma em cada serviço concluído (0.12 = 12%). Não há mensalidade.
@@ -65,6 +65,13 @@
 
     /** Notas de atualização mostradas em Perfil > Novidades (o histórico completo fica no CHANGELOG.md). */
     releases: [
+      {
+        v: '3.3.6', date: '30 nov 2026', title: 'Novo visual das categorias em traço minimalista',
+        notes: [
+          'As 15 categorias (incluindo Piscina) ganharam novas ilustrações do pica-pau em traço minimalista, adaptadas automaticamente aos temas claro e escuro.',
+          'O aplicativo Android (APK) foi atualizado para a versão 3.3.6.'
+        ]
+      },
       {
         v: '3.3.5', date: '21 nov 2026', title: 'Taxa da plataforma atualizada e app Android sincronizado',
         notes: [

@@ -435,13 +435,18 @@ button.row:hover, .method:hover { background: var(--tint-2); }
 .cat-ic.alt { background: var(--tint); box-shadow: none; }
 .cat-ic .ic { width: 25px; height: 25px; stroke-width: 1.9; }
 .cat:hover .cat-ic { background: var(--primary); color: #fff; transform: translateY(-2px); }
-/* Ilustrações do pica-pau (img/categorias): o desenho ocupa o bloco inteiro. */
+/* Ilustrações em traço minimalista (img/categorias): azul-marinho no tema claro e branco no escuro. */
 .cat-ic.art { width: 100%; max-width: 84px; height: auto; aspect-ratio: 1; border-radius: 22px; overflow: hidden; }
 .cat-ic.alt { width: 100%; max-width: 84px; height: auto; aspect-ratio: 1; border-radius: 22px; }
-.cat-art { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
-.cat:hover .cat-ic.art { background: var(--tint); }
-.cat:hover .cat-art { transform: scale(1.06); }
-.cat-art { transition: transform .2s; }
+.cat-art {
+  display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none;
+  transition: transform .2s, filter .15s;
+  filter: brightness(0) saturate(100%) invert(6%) sepia(42%) saturate(3800%) hue-rotate(232deg) brightness(88%) contrast(106%);
+}
+:root[data-fx-theme="dark"] .cat-art { filter: none; }
+.cat:hover .cat-ic.art { background: var(--primary); }
+.cat:hover .cat-art { transform: scale(1.06); filter: none; }
+:root[data-fx-theme="dark"] .cat:hover .cat-ic.art { background: var(--tint); }
 @media (prefers-reduced-motion: reduce) { .cat-art { transition: none; } .cat:hover .cat-art { transform: none; } }
 
 .trust { width: 100%; display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: var(--r-lg); background: var(--grad-deep); color: #fff; text-align: left; }

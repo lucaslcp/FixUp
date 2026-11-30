@@ -11,8 +11,8 @@ android {
     applicationId = "app.fixup.mobile"
     minSdk = 24
     targetSdk = 35
-    versionCode = 30305
-    versionName = "3.3.5"
+    versionCode = 30306
+    versionName = "3.3.6"
     resourceConfigurations += listOf("pt", "pt-rBR")
   }
 
