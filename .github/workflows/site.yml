@@ -2,6 +2,10 @@
 # Só entra no site a pasta dist/, montada por ferramentas/publicar.js (index.html, css, js e img),
 # a mesma que o Cloudflare Pages publica em https://fixup.pages.dev.
 # A raiz do repositório não é publicada como site: ela tem a chave que assina o APK e a senha.
+#
+# São duas etapas, como no modelo oficial do GitHub: "montar" envia o pacote do site e "publicar"
+# o coloca no ar. Numa etapa só, a publicação às vezes procura o pacote antes de o GitHub terminar
+# de registrá-lo e falha com "No artifacts named github-pages were found" (aconteceu em 30/11/2026).
 name: Site (GitHub Pages)
 
 on:
@@ -19,11 +23,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publicar:
+  montar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Monta a pasta do site
@@ -32,5 +33,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Espera o GitHub registrar o pacote do site
+        run: sleep 15
       - id: deploy
         uses: actions/deploy-pages@v5
