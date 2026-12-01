@@ -108,7 +108,8 @@
   ];
 
   /* Ilustração do pica-pau de cada categoria (img/categorias). */
-  const artV = S.config && S.config.version ? `?v=${S.config.version}` : '';
+  /* Marca de versão para o navegador baixar as imagens novas (fora do Artifact, que já é publicado como versão nova). */
+  const artV = S.config && S.config.version && !S.config.embedded ? `?v=${S.config.version}` : '';
   categories.forEach((c) => { c.art = `img/categorias/${c.id}.webp${artV}`; });
 
   /* rating = média desejada das avaliações · n = trabalhos de exemplo gerados no banco · factor = ajuste de preço
